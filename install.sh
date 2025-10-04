@@ -44,11 +44,7 @@ else
   echo -e "${YELLOW}↺ Alias 'tubestore' already exists in $PROFILE.${RESET}"
 fi
 
-echo -e "${GREEN}🎉 Installation complete! Run 'tubestore' to start.${RESET}"
+echo -e "${GREEN}🎉 Installation complete! Launching TubeStore...${RESET}"
 
-# Auto-reload the shell profile so alias is available immediately
-if [[ "$SHELL" == *"zsh"* ]]; then
-  source ~/.zshrc
-elif [[ "$SHELL" == *"bash"* ]]; then
-  source ~/.bashrc
-fi
+# Launch TubeStore immediately (no need to run 'source' manually)
+eval "$ALIAS_CMD"
