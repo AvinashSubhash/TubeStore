@@ -48,7 +48,9 @@ def videoToBinary(video_path):
         for i in data:
             binary_data.extend(i)
     print("Length of binary data recovered: ",len(binary_data))
-    binary_data = binary_data[:0-int(difference)]
+    difference = int(difference)
+    if difference > 0:
+        binary_data = binary_data[:-difference]
     #print(array[:10],binary_data[:10])
     res = ''.join(str(i) for i in binary_data)
     cap.release()
