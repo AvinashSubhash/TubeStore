@@ -4,7 +4,7 @@ def binaryToVideo(cache,path):
     binary_data = cache[0]
     ext = cache[1]
     filename = path.split("/")[-1].split(".")[-2]
-    array = np.array(list(binary_data)).astype(np.uint8)
+    array = np.frombuffer(binary_data.encode("ascii"), dtype=np.uint8) - ord("0")
     res_array = array
     size = len(binary_data)
     print("Initial size :",size)
