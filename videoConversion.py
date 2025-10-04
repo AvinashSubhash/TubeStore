@@ -61,13 +61,16 @@ def binaryToVideo(cache, path):
 
     arr = arr.reshape(frames, height, width).astype(np.uint8)
 
-    # Configure codec and output file
+    # Ensure output folders exist
+    os.makedirs("output/videos", exist_ok=True)
+
+    # Define output path
     if USE_MJPG:
         fourcc = cv2.VideoWriter_fourcc(*'MJPG')
-        out_name = f"{filename_wo_ext}-Video-{difference}-{ext}.avi"
+        out_name = os.path.join("output/videos", f"{filename_wo_ext}-Video-{difference}-{ext}.avi")
     else:
         fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-        out_name = f"{filename_wo_ext}-Video-{difference}-{ext}.mp4"
+        out_name = os.path.join("output/videos", f"{filename_wo_ext}-Video-{difference}-{ext}.mp4")
 
     out = cv2.VideoWriter(out_name, fourcc, FPS, (width, height))
     white = np.array([255, 255, 255], dtype=np.uint8)
@@ -108,4 +111,9 @@ def videoToBinary(video_path):
 
     bitstr = ''.join('1' if b else '0' for b in bits)
     print(f"[✅] Binary data recovered. Length: {len(bitstr)} bits")
-    return [f"{fname}.{ext}", bitstr]
+    # Ensure output folder for recovered files exists
+    os.makedirs("output/recovered", exist_ok=True)
+
+    # Recovered file path (will be written later by binaryToFile)
+    recovered_path = os.path.join("output/recovered", f"{fname}.{ext}")
+    return [recovered_path, bitstr]
