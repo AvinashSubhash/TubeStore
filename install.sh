@@ -45,3 +45,10 @@ else
 fi
 
 echo -e "${GREEN}🎉 Installation complete! Run 'tubestore' to start.${RESET}"
+
+# Auto-reload the shell profile so alias is available immediately
+if [[ "$SHELL" == *"zsh"* ]]; then
+  source ~/.zshrc
+elif [[ "$SHELL" == *"bash"* ]]; then
+  source ~/.bashrc
+fi
